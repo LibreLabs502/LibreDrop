@@ -122,7 +122,8 @@ que indique. Ahí sí agregá ese dominio a `ALLOWED_HOST`.
 ### Verificar el backend
 
 ```bash
-curl [URL de Render omitida]/health/     # {"status": "ok"}
+curl [URL de Render omitida]/health/      # {"status": "ok"}
+curl [URL de Render omitida]/version/     # commit desplegado (verificar deploy)
 ```
 
 ## 3. Frontend en Vercel
