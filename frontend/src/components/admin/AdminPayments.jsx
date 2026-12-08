@@ -56,14 +56,27 @@ function SubscriptionPanel({ isSuperuser }) {
   const [ok, setOk] = useState('')
   const [sent, setSent] = useState(null)
   const [billing, setBilling] = useState(null)
+  const [billingLoading, setBillingLoading] = useState(!isSuperuser)
   const [showPaymentTransition, setShowPaymentTransition] = useState(false)
 
   useEffect(() => {
-    if (isSuperuser) return
+    if (isSuperuser) {
+      setBillingLoading(false)
+      return
+    }
+    let mounted = true
     billingApi
       .get()
-      .then(setBilling)
-      .catch(() => setBilling(null))
+      .then((data) => {
+        if (mounted) setBilling(data)
+      })
+      .catch(() => {
+        if (mounted) setBilling(null)
+      })
+      .finally(() => {
+        if (mounted) setBillingLoading(false)
+      })
+    return () => { mounted = false }
   }, [isSuperuser])
 
   if (!currentTenant) {
@@ -174,7 +187,15 @@ function SubscriptionPanel({ isSuperuser }) {
                 Más información por WhatsApp
               </a>
               {needsPayment && !open && !sent && (
-                <button className="btn small" onClick={() => setOpen(true)}>Hacer pago</button>
+                <button
+                  className="btn small"
+                  onClick={() => {
+                    setDescription(status === 'suspended' ? 'Pago de reactivación de cuenta' : SUBSCRIPTION_DESC)
+                    setOpen(true)
+                  }}
+                >
+                  Hacer pago
+                </button>
               )}
             </div>
           </div>
@@ -185,13 +206,28 @@ function SubscriptionPanel({ isSuperuser }) {
             Los datos bancarios no se cargan ni se muestran en el panel de superusuario.
           </p>
         )}
-        {needsPayment && !isSuperuser && <BankDetails billing={billing} />}
-
         {ok && <Alert kind="ok">{ok}</Alert>}
         {error && <Alert>{error}</Alert>}
 
         {open && (
           <form className="form payment-form" onSubmit={submit}>
+            {!isSuperuser && (billing ? (
+              <BankDetails billing={billing} />
+            ) : billingLoading ? (
+              <p className="muted" role="status">Cargando los datos de la cuenta para el pago…</p>
+            ) : (
+              <div className="notice warn">
+                <p className="notice-text">No pudimos cargar el número de cuenta. Consultá los datos por WhatsApp antes de hacer el depósito.</p>
+                <a
+                  className="btn small"
+                  href={supportLink('Hola, necesito los datos de la cuenta para reactivar mi tienda.')}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Pedir datos por WhatsApp
+                </a>
+              </div>
+            ))}
             <Field label="Nombre de la tienda">
               <input value={tenant.name} readOnly />
             </Field>
