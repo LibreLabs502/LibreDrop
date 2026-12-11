@@ -377,8 +377,7 @@
 
 ## v0.2 — Producción (Render + Neon + Vercel)
 
-Backend live en `[URL de Render omitida]`, frontend en
-`https://libredrop-cloud.vercel.app`.
+Backend desplegado en Render y frontend en Vercel.
 
 - Imagen Docker en la **raíz** del repo (solo backend; sin base de datos
   empaquetada). Build: `docker build -t libredrop-api .` desde la raíz.

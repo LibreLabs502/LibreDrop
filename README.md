@@ -71,7 +71,7 @@ API docs (Swagger): `http://localhost:8000/docs/`
 
 ## Producción (live)
 
-- **API**: [URL de Render omitida] — Docker en Render + Postgres en Neon (`DATABASE_URL`), migraciones automáticas en cada deploy.
+- **API**: Docker en Render + Postgres en Neon (`DATABASE_URL`), migraciones automáticas en cada deploy. La URL del servicio se configura por entorno y no se publica en esta documentación.
 - **App**: https://libredrop-cloud.vercel.app — SPA React; `VITE_API_URL` apunta al backend.
 
 > Detalle paso a paso en [docs/despliegue.md](docs/despliegue.md).

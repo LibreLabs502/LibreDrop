@@ -28,7 +28,7 @@ services:
       - key: DB_SSL_REQUIRE
         value: "True"
       - key: ALLOWED_HOST
-        sync: false                # ej: api.tudominio.com (o vacío si usás el .[URL de Render omitida])
+        sync: false                # ej: api.tudominio.com (o vacío si usás el dominio predeterminado de Render)
       - key: CORS_ALLOWED_ORIGINS
         sync: false                # ej: https://tu-app.vercel.app
       - key: CSRF_TRUSTED_ORIGINS

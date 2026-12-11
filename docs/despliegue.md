@@ -7,7 +7,7 @@ Navegador
    │
    ├── Frontend (React)      → Vercel           https://libredrop-cloud.vercel.app
    │
-   └── API (Django/Gunicorn) → Render (Docker)  [URL de Render omitida]
+   └── API (Django/Gunicorn) → Render (Docker; URL configurada por entorno)
                                     └── Postgres → Neon (DB externa, por URL)
 ```
 
@@ -52,7 +52,7 @@ En Render las variables van en **Dashboard → libredrop-api → Environment**
 | `DEBUG` | `False` (lo pone el blueprint) |
 | `DATABASE_URL` | connection string de Neon (pooled, `?sslmode=require`) |
 | `DB_SSL_REQUIRE` | `True` (lo pone el blueprint) |
-| `ALLOWED_HOST` | **vacío**. Render agrega el `.[URL de Render omitida]` solo |
+| `ALLOWED_HOST` | **vacío** si se usa el dominio predeterminado de Render |
 | `CORS_ALLOWED_ORIGINS` | `https://libredrop-cloud.vercel.app` |
 | `CSRF_TRUSTED_ORIGINS` | `https://libredrop-cloud.vercel.app` |
 | `CLOUDINARY_CLOUD_NAME` | tu cloud de Cloudinary |
@@ -133,8 +133,9 @@ que indique. Ahí sí agregá ese dominio a `ALLOWED_HOST`.
 ### Verificar el backend
 
 ```bash
-curl [URL de Render omitida]/health/      # {"status": "ok"}
-curl [URL de Render omitida]/version/     # commit desplegado (verificar deploy)
+# Definí API_URL localmente con la URL del servicio copiada desde Render.
+curl "$API_URL/health/"      # {"status": "ok"}
+curl "$API_URL/version/"     # commit desplegado (verificar deploy)
 ```
 
 ## 3. Frontend en Vercel
@@ -144,7 +145,7 @@ curl [URL de Render omitida]/version/     # commit desplegado (verificar deploy)
 3. Vercel detecta Vite (`npm run build` → `dist`).
 4. **Settings → Environment Variables**:
    ```
-   VITE_API_URL=[URL de Render omitida]
+   VITE_API_URL=<URL-del-servicio-configurada-en-Render>
    ```
    (sin barra final, **sin** `/api`).
 5. **Deploy** (y cada vez que cambies la variable: **Redeploy** — Vite la
@@ -224,11 +225,10 @@ Gunicorn en `$PORT`).
 Sanity de API (sin navegador):
 
 ```bash
-B=[URL de Render omitida]
-curl $B/health/                                     # {"status": "ok"}
-curl -X POST $B/auth/login/ -H "Content-Type: application/json" \
+curl "$API_URL/health/"                              # {"status": "ok"}
+curl -X POST "$API_URL/auth/login/" -H "Content-Type: application/json" \
      -d '{"username":"x","password":"y"}'           # 401 (toca la DB)
-curl $B/public/no-existe/                            # 404
+curl "$API_URL/public/no-existe/"                    # 404
 ```
 
 ## 7. Preguntas frecuentes
@@ -242,7 +242,7 @@ curl $B/public/no-existe/                            # 404
   ya migran solos en el arranque.
 - **Error de CORS**: `CORS_ALLOWED_ORIGINS` debe ser idéntico al origen de la
   app en Vercel (con `https://`, sin barra final).
-- **`DisallowedHost`**: usá el `[URL de Render omitida]` sin tocar `ALLOWED_HOST`; solo
+- **`DisallowedHost`**: usá el dominio predeterminado de Render sin tocar `ALLOWED_HOST`; solo
   agregalo si usás dominio propio.
 - **No conecta a Neon**: revisá `?sslmode=require` (o `DB_SSL_REQUIRE=True`) y
   que sea la cadena **pooled**. Si trae `&channel_binding=require` y falla,
