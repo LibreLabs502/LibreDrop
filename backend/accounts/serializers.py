@@ -34,13 +34,16 @@ class RegisterSerializers(serializers.ModelSerializer):
 
         Membership.objects.create(user=user, tenant=tenant, role=Membership.Role.owner)
 
-        # Sin plan de prueba: el registro deja la tienda pendiente de pago.
-        # Se crea un pago en espera (sin comprobante) para que el superusuario
-        # lo vea en su tabla y active la cuenta; la suscripción recién nace
-        # cuando se activa. El dueño avisa por WhatsApp para que la activen.
+        # Registro con primer mes gratis: activa la suscripción por 30 días
+        # y registra el pago inicial como aprobado.
+        from tenants.services import activate_subscription
+
+        activate_subscription(tenant, months=1)
+
         Payment.objects.create(
             tenant=tenant,
-            description="Registro: activación de cuenta",
+            description="Registro: Primer mes gratis",
+            status=Payment.Status.APPROVED,
         )
 
         return user

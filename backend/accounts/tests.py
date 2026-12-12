@@ -6,7 +6,7 @@ from tenants.models import Subscription, Tenant
 
 
 class RegisterPaymentTests(TestCase):
-    def test_register_creates_tienda_sin_plan_y_un_pago_en_espera(self):
+    def test_register_creates_tienda_con_primer_mes_gratis(self):
         res = APIClient().post(
             "/auth/register/",
             {
@@ -23,10 +23,11 @@ class RegisterPaymentTests(TestCase):
 
         tenant = Tenant.objects.get(name="Tienda de panaderia")
 
-        # Sin plan de prueba: no hay suscripción hasta que el superusuario active.
-        self.assertFalse(Subscription.objects.filter(tenant=tenant).exists())
+        # Primer mes gratis: la tienda se registra con suscripción activa por 30 días.
+        subscription = Subscription.objects.get(tenant=tenant)
+        self.assertEqual(subscription.status, Subscription.Status.ACTIVE)
 
-        # El registro deja el pago en espera para que el superusuario lo active.
+        # Se genera un pago inicial en estado APROBADO.
         payment = Payment.objects.get(tenant=tenant)
-        self.assertEqual(payment.status, Payment.Status.PENDING)
-        self.assertEqual(payment.description, "Registro: activación de cuenta")
+        self.assertEqual(payment.status, Payment.Status.APPROVED)
+        self.assertEqual(payment.description, "Registro: Primer mes gratis")
