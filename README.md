@@ -13,6 +13,9 @@ Plataforma multitenant para catálogos de tiendas públicas con pedidos y consul
   destacados y hasta cinco fotos por producto.
 - Registro guiado en tres pasos para crear la cuenta, con una bienvenida en el
   acceso y transiciones al entrar al panel y al confirmar la activación.
+  Las tiendas nuevas empiezan con el **primer mes gratis** (30 días) y los
+  campos de contraseña del login y el registro tienen un botón para mostrar u
+  ocultar el texto.
 - Ofertas con precio normal y porcentaje de descuento; el precio rebajado se
   calcula automáticamente. La oferta puede tener fecha de vencimiento y la
   tienda muestra una cuenta regresiva mientras está activa.

@@ -10,6 +10,15 @@
 // localStorage por usuario.
 export const UPDATES = [
   {
+    version: 'v1.8',
+    date: 'Diciembre 2026',
+    title: 'Tu primera tienda empieza gratis',
+    items: [
+      'Al crear tu cuenta, tu tienda arranca con el primer mes gratis: entrás directo al panel, sin comprobante ni espera de activación.',
+      'Los campos de contraseña del login y del registro ahora tienen un ojo para mostrar u ocultar lo que escribís.',
+    ],
+  },
+  {
     version: 'v1.7',
     date: 'Noviembre 2026',
     title: 'Tus tiendas públicas pueden aparecer en Google',

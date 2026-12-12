@@ -75,8 +75,9 @@ El access token (1 día) se renueva solo con el refresh token (30 días) cuando
 vence, así la sesión no se pierde.
 
 El acceso `/admin/` ofrece el inicio de sesión y el registro guiado en tres
-pasos. El registro usa el endpoint existente y, cuando termina, continúa al
-panel de activación de la tienda. En la tienda pública, la portada prioriza
+pasos. El registro usa el endpoint existente y, cuando termina, continúa
+directo al panel: la tienda nueva arranca con el **primer mes gratis** (30
+días activos). En la tienda pública, la portada prioriza
 Temporada, Ofertas y Destacados; las otras colecciones quedan en filas
 desplazables. La búsqueda se abre desde el navbar y muestra resultados sin
 desplazar la página.
