@@ -35,7 +35,12 @@ transforma en botones. El panel reutiliza las mismas etiquetas desde
 
 El cobro es **manual**: el dueño sube un comprobante (`Payment`, estado
 `pending`) y el superusuario lo aprueba (`POST /payments/<id>/activate/`), lo que
-activa/renueva la suscripción de la tienda por 30 días. `Subscription` (app
+activa/renueva la suscripción de la tienda por 30 días. La excepción es el
+**primer mes gratis**: al registrarse (`RegisterSerializers.create`, app
+`accounts`), la tienda se activa automáticamente por 30 días vía
+`activate_subscription(tenant, months=1)` y se registra un `Payment` aprobado
+con descripción "Registro: Primer mes gratis", sin comprobante ni aprobación.
+A partir de la renovación, el flujo vuelve a ser manual. `Subscription` (app
 `tenants`) se calcula en vivo: `active`, `past_due` (10 días de gracia) y
 `suspended`. Los datos de la cuenta bancaria (`BillingInfo`) viven en la base de
 datos (fila única) y se editan desde el panel del superusuario.
@@ -107,8 +112,12 @@ React SPA (Vite). Páginas:
 - `/admin` sin sesión — bienvenida con opciones **Iniciar sesión** y **Crear
   tienda**. El registro se presenta en tres pasos (nombre, apellido y correo;
   usuario; contraseña y confirmación), pero conserva el endpoint de registro
-  actual, que crea la cuenta y la tienda automáticamente. El inicio de sesión y
+  actual, que crea la cuenta y la tienda automáticamente y activa el **primer
+  mes gratis** (30 días). Los campos de contraseña de login y registro tienen
+  un botón con ojo para mostrar u ocultar el texto. El inicio de sesión y
   el registro muestran un saludo animado antes del panel.
+- `/admin` con la tienda activa (registro nuevo o renovación vigente) — entra
+  directo al panel.
 - `/admin` sin plan activo — formulario de pago. Después de subir el comprobante,
   el navegador abre WhatsApp con un mensaje de activación preparado. El botón
   **“¿Ya me activaron? Comprobar”** recarga las tiendas; si encuentra la

@@ -42,13 +42,21 @@ En el frontend v1.3, `/admin/` muestra una bienvenida con las opciones **Iniciar
 sesión** y **Crear tienda**. El alta está dividida en tres pasos (nombre,
 apellido y correo; nombre de usuario; contraseña y confirmación), pero envía el
 mismo payload a `POST /auth/register/`; el wizard no requiere endpoints nuevos.
-Al completarse, el frontend inicia sesión automáticamente y el registro continúa
-en el bloqueo de activación/pago porque el API crea la tienda sin una
-suscripción activa.
+Al completarse, el frontend inicia sesión automáticamente y entra directo al
+panel: **el registro activa el primer mes gratis**.
+
+### Primer mes gratis en el registro
+
+Desde v1.8, al registrarse el API crea la tienda y **activa automáticamente una
+suscripción de 30 días** (usa `activate_subscription(tenant, months=1)`) y
+registra un `Payment` con estado `approved` y descripción "Registro: Primer
+mes gratis", así el dueño no necesita comprobante ni aprobación para empezar.
+Al cumplirse los 30 días, la suscripción pasa por el ciclo normal: `past_due`
+(10 días de gracia) y luego `suspended`; recién ahí el panel muestra el
+formulario de pago para renovar el segundo mes en adelante.
 
 Las cuentas que administran una tienda deben aceptar el acuerdo vigente antes
-de entrar al panel. Las cuentas nuevas también lo revisan después del registro
-y antes de enviar un comprobante de suscripción.
+de entrar al panel. Las cuentas nuevas también lo revisan después del registro.
 
 ## Tenants (`/tenants/`)
 

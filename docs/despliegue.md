@@ -204,7 +204,8 @@ Gunicorn en `$PORT`).
 1. Abrir `https://libredrop-cloud.vercel.app`.
 2. En `/admin/`, revisar la bienvenida, iniciar sesión o recorrer el registro
    guiado en tres pasos. Al completar el registro, la cuenta y su tienda se
-   crean automáticamente y se muestra el panel de activación.
+   crean automáticamente con el **primer mes gratis** activo (30 días) y se
+   muestra el panel sin bloqueo de pago.
 3. Iniciar sesión y revisar la bienvenida antes de entrar al panel.
 4. Editar la tienda: nombre, WhatsApp, logo (prueba Cloudinary), **canales de
    compra** y **texto de los botones de compra**.
@@ -220,7 +221,11 @@ Gunicorn en `$PORT`).
 8. En una cuenta de prueba, enviar un comprobante para comprobar que se abre
    WhatsApp con el mensaje de activación preparado. El texto se revisa antes de
    enviarlo; después de activar el plan, usar **“¿Ya me activaron? Comprobar”**
-   para verificar la bienvenida antes del panel.
+   para verificar la bienvenida antes del panel. (Este flujo corresponde a la
+   renovación: las cuentas nuevas ya entran con el primer mes gratis.)
+9. Comprobar el botón del ojo en los campos de contraseña del login y del
+   registro: debe alternar entre mostrar y ocultar el texto de forma
+   independiente en cada campo.
 
 Sanity de API (sin navegador):
 

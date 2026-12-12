@@ -1,5 +1,21 @@
 # Versiones
 
+## v1.8 — Primer mes gratis y contraseñas visibles
+
+- Las tiendas nuevas empiezan con el **primer mes gratis**: al completar el
+  registro, el API activa automáticamente la suscripción por 30 días y registra
+  un pago aprobado con la descripción "Registro: Primer mes gratis". El dueño
+  entra directo al panel, sin comprobante ni espera de activación.
+- Pasados los 30 días, la suscripción sigue el ciclo normal: 10 días de gracia
+  (`past_due`) y luego suspensión hasta renovar el segundo mes en adelante.
+- El login y el registro agregan un botón con ojo en los campos de contraseña
+  para mostrar u ocultar el texto; cada campo tiene su propio control
+  independiente y el botón no envía el formulario.
+- El componente `PasswordInput` centraliza el comportamiento y se reutiliza en
+  los tres campos (login, contraseña y confirmación del registro).
+- Tests backend actualizados: el registro valida suscripción activa y pago
+  aprobado.
+
 ## v1.7 — Tiendas públicas visibles para Google
 
 - `robots.txt` permite a Google rastrear las tiendas públicas y excluye el
